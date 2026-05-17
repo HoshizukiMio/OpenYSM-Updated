@@ -1,10 +1,21 @@
 <div align="center">
   <img src="images/brand.png" alt="logo" width="300"/>
-  <h1>OpenYSM-Updated</h1>
-  <p>OpenYSM 的 fabric 高版本移植</p>
+  <h1>OpenYSM-Updated (1.21.4 Backport)</h1>
+  <p>OpenYSM 的 fabric 高版本移植 · 1.21.4 回溯分支</p>
 </div>
 
 ## 说明
+
+本分支是 OpenYSM-Updated `main` 分支（当前面向 1.21.11）的 **1.21.4 回溯版本（backport）**。
+它以历史上最后一次成功构建的 1.21.4 提交 (`eac8b4f`) 为基线，并向前移植了部分与 1.21.5+ API 无关的修复：
+
+- `fix keybinding category translation` (a0aec9b) — 键位分类翻译修正
+- `fix animation being frozen on multiplayer servers` (d3b1264) — 解决重新加入多人服务器后模型动画卡住的问题
+
+由于 1.21.5+ 引入了全新的渲染管线 (`SubmitNodeCollector` / `CameraRenderState`) 和 GPU 设备 API
+(`GpuDevice` / `GpuBufferSlice`)，以及 `ResourceLocation → Identifier` 的官方映射重命名，
+`main` 分支上依赖这些新 API 的改动（GPU 渲染加速、`guiGraphics` 隐式 flush 移除、新版 Iris 兼容等）
+**无法直接搬到 1.21.4**。如需将更多 `main` 上的修复带回此分支，请按 issue 单独提出。
 
 本仓库包含了 YesSteveModel (YSM) 2.6.5（2026年4月）版本的完整源代码。
 
